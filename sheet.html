@@ -1,7 +1,6 @@
 <div class="sheet-ea-shell">
   <!-- MODO DE AJUSTE OCULTO. Para mostrar la barra y los marcos, cambia la línea anterior por: <div class="sheet-ea-shell sheet-adjust-tools-on"> -->
   <input id="sheet-tab-pj" class="sheet-tab-radio sheet-tab-pj" type="radio" name="attr_sheet_tab" value="pj" checked>
-  <input id="sheet-tab-dice" class="sheet-tab-radio sheet-tab-dice" type="radio" name="attr_sheet_tab" value="dice">
   <input id="sheet-tab-ship" class="sheet-tab-radio sheet-tab-ship" type="radio" name="attr_sheet_tab" value="ship">
   <input id="sheet-tab-npc" class="sheet-tab-radio sheet-tab-npc" type="radio" name="attr_sheet_tab" value="npc">
   <input id="sheet-adjust-toggle" class="sheet-adjust-toggle" type="checkbox" name="attr_mostrar_marcos_ajuste" value="1">
@@ -15,7 +14,6 @@
   </div>
   <div class="sheet-tab-bar">
     <label for="sheet-tab-pj" class="sheet-tab-label-pj">PERSONAJE JUGADOR</label>
-    <label for="sheet-tab-dice" class="sheet-tab-label-dice">DADOS</label>
     <label for="sheet-tab-ship" class="sheet-tab-label-ship">NAVÍO</label>
     <label for="sheet-tab-npc" class="sheet-tab-label-npc">PNJ</label>
   </div>
@@ -35,7 +33,7 @@
       <label class="sheet-pj-identity-field">Origen<input type="text" name="attr_origen"></label>
       <label class="sheet-pj-identity-field">Arquetipo<input type="text" name="attr_arquetipo"></label>
       <div class="sheet-pj-brios">
-        <strong>Bríos</strong><button class="sheet-help-hotspot sheet-pj-help" type="button" aria-label="Ayuda sobre Bríos" title="Los Bríos se usan para gestionar la capacidad de acción e influencia de los personajes dentro del juego y tienen diversos usos. Cada jugador comienza a jugar con tres Bríos.">?</button>
+        <strong class="sheet-pj-help" title="Los Bríos se usan para gestionar la capacidad de acción e influencia de los personajes dentro del juego y tienen diversos usos. Cada jugador comienza a jugar con tres Bríos.">Bríos</strong>
         <div class="sheet-pj-pips"><input type="checkbox" name="attr_brio1" value="1" checked aria-label="Brío 1"><input type="checkbox" name="attr_brio2" value="1" checked aria-label="Brío 2"><input type="checkbox" name="attr_brio3" value="1" checked aria-label="Brío 3"><input type="checkbox" name="attr_brio4" value="1" aria-label="Brío 4"><input type="checkbox" name="attr_brio5" value="1" aria-label="Brío 5"><input type="checkbox" name="attr_brio6" value="1" aria-label="Brío 6"></div>
       </div>
     </div>
@@ -57,29 +55,37 @@
         <div class="sheet-pj-line"><button type="action" name="act_pj_accion_trastear" title="Tu pericia técnica y mecánica, tu habilidad para manipular, comprender, construir y desbaratar máquinas, mecanismos y otro tipo de objetos.">Trastear</button><select name="attr_trastear" aria-label="Dado de Trastear"><option value="6">d6</option><option value="8">d8</option><option value="10">d10</option><option value="12">d12</option></select></div>
         </div>
         <div class="sheet-pj-panel sheet-pj-choices">
-          <h2>Señas<button class="sheet-help-hotspot sheet-pj-help" type="button" aria-label="Ayuda sobre Señas" title="Así como tus Acciones representan tu entrenamiento, tus Señas hablan de ti, de tu identidad, tu pasado y las cosas que te distinguen de los demás. Algunas serán útiles en ciertas circunstancias y mejorarán tus oportunidades de salirte con la tuya. Cada Seña tiene un dado de d8 a d12: un tamaño mayor representa un aspecto más relevante, importante o desarrollado en tu personaje.">?</button></h2>
+          <h2><span class="sheet-pj-help" title="Así como tus Acciones representan tu entrenamiento, tus Señas hablan de ti, de tu identidad, tu pasado y las cosas que te distinguen de los demás. Algunas serán útiles en ciertas circunstancias y mejorarán tus oportunidades de salirte con la tuya. Cada Seña tiene un dado de d8 a d12: un tamaño mayor representa un aspecto más relevante, importante o desarrollado en tu personaje.">Señas</span></h2>
           <input type="hidden" name="attr_pj_sena" value="0" class="sheet-pj-selected-sign">
-        <div class="sheet-pj-line sheet-pj-sign"><button type="action" name="act_pj_sena_1" aria-label="Añadir seña 1 a la reserva" title="Añadir a la reserva">+</button><input type="text" name="attr_sena1_nombre" placeholder="Seña 1" aria-label="Nombre de la seña 1"><select name="attr_sena1_dado" aria-label="Dado de la seña 1"><option value="8">d8</option><option value="10">d10</option><option value="12">d12</option></select></div>
-        <div class="sheet-pj-line sheet-pj-sign"><button type="action" name="act_pj_sena_2" aria-label="Añadir seña 2 a la reserva" title="Añadir a la reserva">+</button><input type="text" name="attr_sena2_nombre" placeholder="Seña 2" aria-label="Nombre de la seña 2"><select name="attr_sena2_dado" aria-label="Dado de la seña 2"><option value="8">d8</option><option value="10">d10</option><option value="12">d12</option></select></div>
-        <div class="sheet-pj-line sheet-pj-sign"><button type="action" name="act_pj_sena_3" aria-label="Añadir seña 3 a la reserva" title="Añadir a la reserva">+</button><input type="text" name="attr_sena3_nombre" placeholder="Seña 3" aria-label="Nombre de la seña 3"><select name="attr_sena3_dado" aria-label="Dado de la seña 3"><option value="8">d8</option><option value="10">d10</option><option value="12">d12</option></select></div>
-        <div class="sheet-pj-line sheet-pj-sign"><button type="action" name="act_pj_sena_4" aria-label="Añadir seña 4 a la reserva" title="Añadir a la reserva">+</button><input type="text" name="attr_sena4_nombre" placeholder="Seña 4" aria-label="Nombre de la seña 4"><select name="attr_sena4_dado" aria-label="Dado de la seña 4"><option value="8">d8</option><option value="10">d10</option><option value="12">d12</option></select></div>
+        <div class="sheet-pj-line sheet-pj-sign"><button type="action" name="act_pj_sena_1" aria-label="Añadir seña 1 a la reserva" title="Añadir a la reserva">+</button><textarea rows="1" name="attr_sena1_nombre" placeholder="Seña 1" aria-label="Nombre de la seña 1"></textarea><select name="attr_sena1_dado" aria-label="Dado de la seña 1"><option value="8">d8</option><option value="10">d10</option><option value="12">d12</option></select></div>
+        <div class="sheet-pj-line sheet-pj-sign"><button type="action" name="act_pj_sena_2" aria-label="Añadir seña 2 a la reserva" title="Añadir a la reserva">+</button><textarea rows="1" name="attr_sena2_nombre" placeholder="Seña 2" aria-label="Nombre de la seña 2"></textarea><select name="attr_sena2_dado" aria-label="Dado de la seña 2"><option value="8">d8</option><option value="10">d10</option><option value="12">d12</option></select></div>
+        <div class="sheet-pj-line sheet-pj-sign"><button type="action" name="act_pj_sena_3" aria-label="Añadir seña 3 a la reserva" title="Añadir a la reserva">+</button><textarea rows="1" name="attr_sena3_nombre" placeholder="Seña 3" aria-label="Nombre de la seña 3"></textarea><select name="attr_sena3_dado" aria-label="Dado de la seña 3"><option value="8">d8</option><option value="10">d10</option><option value="12">d12</option></select></div>
+        <div class="sheet-pj-line sheet-pj-sign"><button type="action" name="act_pj_sena_4" aria-label="Añadir seña 4 a la reserva" title="Añadir a la reserva">+</button><textarea rows="1" name="attr_sena4_nombre" placeholder="Seña 4" aria-label="Nombre de la seña 4"></textarea><select name="attr_sena4_dado" aria-label="Dado de la seña 4"><option value="8">d8</option><option value="10">d10</option><option value="12">d12</option></select></div>
           <div class="sheet-pj-line"><button type="action" name="act_pj_sena_0">Sin seña aplicable</button><small>d6</small></div>
         </div>
         <div class="sheet-pj-panel">
-          <h2>Aptitudes<button class="sheet-help-hotspot sheet-pj-help" type="button" aria-label="Ayuda sobre Aptitudes" title="Las Aptitudes son especializaciones de tu personaje y reflejan qué cosas se le dan realmente bien: en qué profesión destaca, cómo pelea, de qué forma obra su magia, qué recursos tiene o alguna otra capacidad especial. Cada Aptitud establece su propio efecto: puede no añadir dado, conceder una Ventaja, añadir uno o dos dados del mismo tipo que el dado de Acción o permitir repetir los resultados de 1 en determinados Desafíos.">?</button></h2>
+          <h2><span class="sheet-pj-help" title="Las Aptitudes son especializaciones de tu personaje y reflejan qué cosas se le dan realmente bien: en qué profesión destaca, cómo pelea, de qué forma obra su magia, qué recursos tiene o alguna otra capacidad especial. Cada Aptitud establece su propio efecto: puede no añadir dado, conceder una Ventaja, añadir uno o dos dados del mismo tipo que el dado de Acción o permitir repetir los resultados de 1 en determinados Desafíos.">Aptitudes</span></h2>
           <fieldset class="repeating_aptitudes">
         <div class="sheet-pj-aptitud">
-          <div class="sheet-pj-aptitud-heading">
+          <textarea rows="1" name="attr_aptitud_nombre" placeholder="Nombre de la Aptitud" aria-label="Nombre de la Aptitud"></textarea>
+          <div class="sheet-pj-aptitud-controls">
             <select name="attr_aptitud_efecto" title="Efecto de esta Aptitud en la tirada" aria-label="Efecto de la Aptitud"><option value="0">Sin dado</option><option value="ventaja">+1 Vent.</option><option value="accion">+1 Acción</option><option value="accion2">+2 Acción</option><option value="repetir1">Repite los 1</option></select>
-            <input type="text" name="attr_aptitud_nombre" placeholder="Nombre de la Aptitud" aria-label="Nombre de la Aptitud">
+            <label class="sheet-pj-apt-control" title="Añadir aptitud a la reserva">
+              <input type="checkbox" class="sheet-pj-visually-hidden" name="attr_aptitud_seleccionar" value="1" aria-label="Añadir aptitud a la reserva">
+              <span aria-hidden="true">+</span>
+            </label>
+            <label class="sheet-pj-apt-control sheet-pj-apt-fold" title="Mostrar u ocultar descripción">
+              <input type="checkbox" class="sheet-pj-visually-hidden" name="attr_aptitud_contraida" value="1" aria-label="Contraer descripción de la aptitud">
+              <span aria-hidden="true"></span>
+            </label>
           </div>
+          <input type="hidden" name="attr_aptitud_contraida" class="sheet-pj-apt-fold-state" value="0">
           <textarea name="attr_aptitud_texto" placeholder="Descripción, condiciones, coste y efectos de la Aptitud" aria-label="Descripción de la Aptitud"></textarea>
-          <button type="action" class="sheet-pj-apt-pick" name="act_pj_aptitud" aria-label="Usar esta aptitud">Usar en la reserva</button>
         </div>
       </fieldset>
         </div>
         <div class="sheet-pj-panel">
-          <h2>Vínculos<button class="sheet-help-hotspot sheet-pj-help" type="button" aria-label="Ayuda sobre Vínculos" title="Los Vínculos describen tus relaciones, expectativas, opiniones o experiencias vividas con los demás personajes jugadores. Cuando un personaje con el que tengas un Vínculo afronte un Desafío y el contenido del Vínculo sea aplicable, puedes agotarlo para que obtenga +1 éxito adicional.">?</button></h2>
+          <h2><span class="sheet-pj-help" title="Los Vínculos describen tus relaciones, expectativas, opiniones o experiencias vividas con los demás personajes jugadores. Cuando un personaje con el que tengas un Vínculo afronte un Desafío y el contenido del Vínculo sea aplicable, puedes agotarlo para que obtenga +1 éxito adicional.">Vínculos</span></h2>
           <div class="sheet-pj-columns"><span>Vínculo</span><span>Agotado</span></div>
           <div class="sheet-pj-line sheet-pj-bulk"><input type="text" name="attr_vinculo1" aria-label="Vínculo 1"><input type="checkbox" name="attr_vinculo1_agotado" value="1" aria-label="Vínculo 1 agotado"></div>
           <div class="sheet-pj-line sheet-pj-bulk"><input type="text" name="attr_vinculo2" aria-label="Vínculo 2"><input type="checkbox" name="attr_vinculo2_agotado" value="1" aria-label="Vínculo 2 agotado"></div>
@@ -203,18 +209,18 @@
           </div>
         </div>
         <div class="sheet-pj-panel">
-          <h2>Notas</h2>
-          <textarea name="attr_notas" rows="4" placeholder="Notas del personaje" aria-label="Notas"></textarea>
-        </div>
-        <div class="sheet-pj-panel">
           <h2>Magia</h2>
           <textarea name="attr_magia" rows="3" placeholder="Rituales, capacidades y notas de magia" aria-label="Magia"></textarea>
+        </div>
+        <div class="sheet-pj-panel">
+          <h2>Notas</h2>
+          <textarea name="attr_notas" rows="4" placeholder="Notas del personaje" aria-label="Notas"></textarea>
         </div>
       </div>
 
       <div class="sheet-pj-stack sheet-pj-right">
         <div class="sheet-pj-panel sheet-pj-inventory">
-          <h2>Pertrechos<button class="sheet-help-hotspot sheet-pj-help" type="button" aria-label="Ayuda sobre Pertrechos" title="Los Pertrechos son los objetos que tu personaje podrá utilizar durante sus aventuras. Tu arquetipo te proporcionará algunos de inicio y otros los encontrarás o adquirirás por el camino. Dispones de 10 espacios o bultos, que representan tu capacidad de carga. Cuando los diez estén llenos no podrás llevar nada más encima. Los objetos ligeros ocupan medio bulto.">?</button></h2>
+          <h2><span class="sheet-pj-help" title="Los Pertrechos son los objetos que tu personaje podrá utilizar durante sus aventuras. Tu arquetipo te proporcionará algunos de inicio y otros los encontrarás o adquirirás por el camino. Dispones de 10 espacios o bultos, que representan tu capacidad de carga. Cuando los diez estén llenos no podrás llevar nada más encima. Los objetos ligeros ocupan medio bulto.">Pertrechos</span></h2>
           <div class="sheet-pj-columns"><span>Bultos</span><span>Usos</span></div>
           <div class="sheet-pj-line sheet-pj-bulk"><input type="text" name="attr_pertrecho1_nombre" aria-label="Pertrecho 1"><input type="number" name="attr_pertrecho1_usos" min="0" aria-label="Usos del pertrecho 1"></div>
           <div class="sheet-pj-line sheet-pj-bulk"><input type="text" name="attr_pertrecho2_nombre" aria-label="Pertrecho 2"><input type="number" name="attr_pertrecho2_usos" min="0" aria-label="Usos del pertrecho 2"></div>
@@ -226,27 +232,26 @@
           <div class="sheet-pj-line sheet-pj-bulk"><input type="text" name="attr_pertrecho8_nombre" aria-label="Pertrecho 8"><input type="number" name="attr_pertrecho8_usos" min="0" aria-label="Usos del pertrecho 8"></div>
           <div class="sheet-pj-half" aria-label="Bulto 9 dividido en dos"><div class="sheet-pj-line sheet-pj-bulk"><input type="text" name="attr_pertrecho9_nombre" aria-label="Pertrecho 9"><input type="number" name="attr_pertrecho9_usos" min="0" aria-label="Usos del pertrecho 9"></div><div class="sheet-pj-line sheet-pj-bulk"><input type="text" name="attr_pertrecho11_nombre" aria-label="Pertrecho 11"><input type="number" name="attr_pertrecho11_usos" min="0" aria-label="Usos del pertrecho 11"></div></div>
           <div class="sheet-pj-half" aria-label="Bulto 10 dividido en dos"><div class="sheet-pj-line sheet-pj-bulk"><input type="text" name="attr_pertrecho10_nombre" aria-label="Pertrecho 10"><input type="number" name="attr_pertrecho10_usos" min="0" aria-label="Usos del pertrecho 10"></div><div class="sheet-pj-line sheet-pj-bulk"><input type="text" name="attr_pertrecho12_nombre" aria-label="Pertrecho 12"><input type="number" name="attr_pertrecho12_usos" min="0" aria-label="Usos del pertrecho 12"></div></div>
-          <p class="sheet-pj-caption">10 bultos · Los dos últimos, divididos</p>
-          <div class="sheet-pj-equipment"><strong>Equipo de buscador</strong><button class="sheet-help-hotspot sheet-pj-help" type="button" aria-label="Ayuda sobre Equipo de buscador" title="Las cinco casillas de Equipo de buscador representan de forma abstracta herramientas y objetos mundanos que pueden ser útiles. Cuando necesites uno, tacha una casilla y anótalo en los Pertrechos según los bultos que ocupe. Necesitas una casilla sin tachar, suficiente espacio en los bultos y el visto bueno de la DJ.">?</button><div class="sheet-pj-pips"><input type="checkbox" name="attr_equipo1" value="1" aria-label="Equipo de buscador 1"><input type="checkbox" name="attr_equipo2" value="1" aria-label="Equipo de buscador 2"><input type="checkbox" name="attr_equipo3" value="1" aria-label="Equipo de buscador 3"><input type="checkbox" name="attr_equipo4" value="1" aria-label="Equipo de buscador 4"><input type="checkbox" name="attr_equipo5" value="1" aria-label="Equipo de buscador 5"></div></div>
+          <div class="sheet-pj-equipment"><strong class="sheet-pj-help" title="Las cinco casillas de Equipo de buscador representan de forma abstracta herramientas y objetos mundanos que pueden ser útiles. Cuando necesites uno, tacha una casilla y anótalo en los Pertrechos según los bultos que ocupe. Necesitas una casilla sin tachar, suficiente espacio en los bultos y el visto bueno de la DJ.">Equipo de buscador</strong><div class="sheet-pj-pips"><input type="checkbox" name="attr_equipo1" value="1" aria-label="Equipo de buscador 1"><input type="checkbox" name="attr_equipo2" value="1" aria-label="Equipo de buscador 2"><input type="checkbox" name="attr_equipo3" value="1" aria-label="Equipo de buscador 3"><input type="checkbox" name="attr_equipo4" value="1" aria-label="Equipo de buscador 4"><input type="checkbox" name="attr_equipo5" value="1" aria-label="Equipo de buscador 5"></div></div>
           <h3>Armas</h3>
           <div class="sheet-pj-combat sheet-pj-captions"><span>Nombre</span><span>Daño</span><span>Notas</span></div>
-        <div class="sheet-pj-line sheet-pj-combat"><input type="text" name="attr_arma1_nombre" aria-label="Arma 1"><input type="number" name="attr_arma1_dano" min="0" aria-label="Daño 1"><input type="text" name="attr_arma1_notas" aria-label="Notas · Arma 1"></div>
-        <div class="sheet-pj-line sheet-pj-combat"><input type="text" name="attr_arma2_nombre" aria-label="Arma 2"><input type="number" name="attr_arma2_dano" min="0" aria-label="Daño 2"><input type="text" name="attr_arma2_notas" aria-label="Notas · Arma 2"></div>
-        <div class="sheet-pj-line sheet-pj-combat"><input type="text" name="attr_arma3_nombre" aria-label="Arma 3"><input type="number" name="attr_arma3_dano" min="0" aria-label="Daño 3"><input type="text" name="attr_arma3_notas" aria-label="Notas · Arma 3"></div>
-        <div class="sheet-pj-line sheet-pj-combat"><input type="text" name="attr_arma4_nombre" aria-label="Arma 4"><input type="number" name="attr_arma4_dano" min="0" aria-label="Daño 4"><input type="text" name="attr_arma4_notas" aria-label="Notas · Arma 4"></div>
+        <div class="sheet-pj-line sheet-pj-combat"><textarea rows="1" name="attr_arma1_nombre" aria-label="Arma 1"></textarea><input type="number" name="attr_arma1_dano" min="0" aria-label="Daño 1"><textarea rows="1" name="attr_arma1_notas" aria-label="Notas · Arma 1"></textarea></div>
+        <div class="sheet-pj-line sheet-pj-combat"><textarea rows="1" name="attr_arma2_nombre" aria-label="Arma 2"></textarea><input type="number" name="attr_arma2_dano" min="0" aria-label="Daño 2"><textarea rows="1" name="attr_arma2_notas" aria-label="Notas · Arma 2"></textarea></div>
+        <div class="sheet-pj-line sheet-pj-combat"><textarea rows="1" name="attr_arma3_nombre" aria-label="Arma 3"></textarea><input type="number" name="attr_arma3_dano" min="0" aria-label="Daño 3"><textarea rows="1" name="attr_arma3_notas" aria-label="Notas · Arma 3"></textarea></div>
+        <div class="sheet-pj-line sheet-pj-combat"><textarea rows="1" name="attr_arma4_nombre" aria-label="Arma 4"></textarea><input type="number" name="attr_arma4_dano" min="0" aria-label="Daño 4"><textarea rows="1" name="attr_arma4_notas" aria-label="Notas · Arma 4"></textarea></div>
           <h3>Armaduras y escudos</h3>
           <div class="sheet-pj-combat sheet-pj-captions"><span>Nombre</span><span>Def.</span><span>Notas</span></div>
-        <div class="sheet-pj-line sheet-pj-combat"><input type="text" name="attr_armadura1_nombre" aria-label="Armadura o escudo 1"><input type="number" name="attr_armadura1_defensa" min="0" aria-label="Defensa 1"><input type="text" name="attr_armadura1_notas" aria-label="Notas · Armadura o escudo 1"></div>
-        <div class="sheet-pj-line sheet-pj-combat"><input type="text" name="attr_armadura2_nombre" aria-label="Armadura o escudo 2"><input type="number" name="attr_armadura2_defensa" min="0" aria-label="Defensa 2"><input type="text" name="attr_armadura2_notas" aria-label="Notas · Armadura o escudo 2"></div>
-        <div class="sheet-pj-line sheet-pj-combat"><input type="text" name="attr_armadura3_nombre" aria-label="Armadura o escudo 3"><input type="number" name="attr_armadura3_defensa" min="0" aria-label="Defensa 3"><input type="text" name="attr_armadura3_notas" aria-label="Notas · Armadura o escudo 3"></div>
+        <div class="sheet-pj-line sheet-pj-combat"><textarea rows="1" name="attr_armadura1_nombre" aria-label="Armadura o escudo 1"></textarea><input type="number" name="attr_armadura1_defensa" min="0" aria-label="Defensa 1"><textarea rows="1" name="attr_armadura1_notas" aria-label="Notas · Armadura o escudo 1"></textarea></div>
+        <div class="sheet-pj-line sheet-pj-combat"><textarea rows="1" name="attr_armadura2_nombre" aria-label="Armadura o escudo 2"></textarea><input type="number" name="attr_armadura2_defensa" min="0" aria-label="Defensa 2"><textarea rows="1" name="attr_armadura2_notas" aria-label="Notas · Armadura o escudo 2"></textarea></div>
+        <div class="sheet-pj-line sheet-pj-combat"><textarea rows="1" name="attr_armadura3_nombre" aria-label="Armadura o escudo 3"></textarea><input type="number" name="attr_armadura3_defensa" min="0" aria-label="Defensa 3"><textarea rows="1" name="attr_armadura3_notas" aria-label="Notas · Armadura o escudo 3"></textarea></div>
         </div>
         <div class="sheet-pj-health">
           <div class="sheet-pj-panel">
-            <h2>Defensa<button class="sheet-help-hotspot sheet-pj-help" type="button" aria-label="Ayuda sobre Defensa" title="La Defensa representa la protección de tus armaduras y escudos. Puedes gastar 1 nivel de Defensa para reducir a la mitad la mayoría de las fuentes de Daño físico provenientes de armas manufacturadas o naturales. Un respiro o un descanso recuperan todos tus niveles de Defensa.">?</button></h2>
+            <h2><span class="sheet-pj-help" title="La Defensa representa la protección de tus armaduras y escudos. Puedes gastar 1 nivel de Defensa para reducir a la mitad la mayoría de las fuentes de Daño físico provenientes de armas manufacturadas o naturales. Un respiro o un descanso recuperan todos tus niveles de Defensa.">Defensa</span></h2>
             <div class="sheet-pj-health-values"><label>Actual<input type="number" name="attr_defensa_actual" min="0"></label><label>Total<input type="number" name="attr_defensa_total" min="0"></label></div>
           </div>
           <div class="sheet-pj-panel">
-            <h2>Aguante<button class="sheet-help-hotspot sheet-pj-help" type="button" aria-label="Ayuda sobre Aguante" title="El Aguante representa la cantidad de Daño que eres capaz de soportar antes de caer fuera de combate. Para la enorme mayoría de las personas tiene un valor de 10. Si el Daño acumulado supera tu Aguante, quedas fuera de combate.">?</button></h2>
+            <h2><span class="sheet-pj-help" title="El Aguante representa la cantidad de Daño que eres capaz de soportar antes de caer fuera de combate. Para la enorme mayoría de las personas tiene un valor de 10. Si el Daño acumulado supera tu Aguante, quedas fuera de combate.">Aguante</span></h2>
             <div class="sheet-pj-health-values"><label>Aguante<input type="number" name="attr_aguante" value="10" min="0"></label><label>Daño<input type="number" name="attr_dano_acumulado" value="0" min="0"></label></div>
           </div>
         </div>
@@ -259,94 +264,6 @@
         </div>
       </div>
     </div>
-  </div>
-</div>
-
-<div class="sheet-page sheet-page-dice">
-  <div class="sheet-ea-dice">
-    <header class="sheet-dice-header">
-      <input class="sheet-dice-character" type="text" name="attr_character_name" placeholder="Buscador" aria-label="Nombre del personaje">
-      <div class="sheet-dice-actions">
-        <button type="action" name="act_dados_lanzar">TIRAR DADOS</button>
-      </div>
-    </header>
-
-    <section class="sheet-dice-pool" aria-label="Reserva manual de dados">
-      <h2>RESERVA DE DADOS</h2>
-      <p>Cada casilla marcada añade un dado de ese tipo.</p>
-
-      <div class="sheet-dice-pool-row">
-        <div class="sheet-dice-poly sheet-dice-d4"><span>d4</span></div>
-        <strong>d4</strong>
-        <div class="sheet-dice-boxes">
-          <input type="checkbox" name="attr_dados_d4_1" value="1" aria-label="Primer d4"><input type="checkbox" name="attr_dados_d4_2" value="1" aria-label="Segundo d4"><input type="checkbox" name="attr_dados_d4_3" value="1" aria-label="Tercer d4"><input type="checkbox" name="attr_dados_d4_4" value="1" aria-label="Cuarto d4"><input type="checkbox" name="attr_dados_d4_5" value="1" aria-label="Quinto d4"><input type="checkbox" name="attr_dados_d4_6" value="1" aria-label="Sexto d4"><input type="checkbox" name="attr_dados_d4_7" value="1" aria-label="Séptimo d4"><input type="checkbox" name="attr_dados_d4_8" value="1" aria-label="Octavo d4">
-        </div>
-      </div>
-
-      <div class="sheet-dice-pool-row">
-        <div class="sheet-dice-poly sheet-dice-d6"><span>d6</span></div>
-        <strong>d6</strong>
-        <div class="sheet-dice-boxes">
-          <input type="checkbox" name="attr_dados_d6_1" value="1" aria-label="Primer d6"><input type="checkbox" name="attr_dados_d6_2" value="1" aria-label="Segundo d6"><input type="checkbox" name="attr_dados_d6_3" value="1" aria-label="Tercer d6"><input type="checkbox" name="attr_dados_d6_4" value="1" aria-label="Cuarto d6"><input type="checkbox" name="attr_dados_d6_5" value="1" aria-label="Quinto d6"><input type="checkbox" name="attr_dados_d6_6" value="1" aria-label="Sexto d6"><input type="checkbox" name="attr_dados_d6_7" value="1" aria-label="Séptimo d6"><input type="checkbox" name="attr_dados_d6_8" value="1" aria-label="Octavo d6">
-        </div>
-      </div>
-
-      <div class="sheet-dice-pool-row">
-        <div class="sheet-dice-poly sheet-dice-d8"><span>d8</span></div>
-        <strong>d8</strong>
-        <div class="sheet-dice-boxes">
-          <input type="checkbox" name="attr_dados_d8_1" value="1" aria-label="Primer d8"><input type="checkbox" name="attr_dados_d8_2" value="1" aria-label="Segundo d8"><input type="checkbox" name="attr_dados_d8_3" value="1" aria-label="Tercer d8"><input type="checkbox" name="attr_dados_d8_4" value="1" aria-label="Cuarto d8"><input type="checkbox" name="attr_dados_d8_5" value="1" aria-label="Quinto d8"><input type="checkbox" name="attr_dados_d8_6" value="1" aria-label="Sexto d8"><input type="checkbox" name="attr_dados_d8_7" value="1" aria-label="Séptimo d8"><input type="checkbox" name="attr_dados_d8_8" value="1" aria-label="Octavo d8">
-        </div>
-      </div>
-
-      <div class="sheet-dice-pool-row">
-        <div class="sheet-dice-poly sheet-dice-d10"><span>d10</span></div>
-        <strong>d10</strong>
-        <div class="sheet-dice-boxes">
-          <input type="checkbox" name="attr_dados_d10_1" value="1" aria-label="Primer d10"><input type="checkbox" name="attr_dados_d10_2" value="1" aria-label="Segundo d10"><input type="checkbox" name="attr_dados_d10_3" value="1" aria-label="Tercer d10"><input type="checkbox" name="attr_dados_d10_4" value="1" aria-label="Cuarto d10"><input type="checkbox" name="attr_dados_d10_5" value="1" aria-label="Quinto d10"><input type="checkbox" name="attr_dados_d10_6" value="1" aria-label="Sexto d10"><input type="checkbox" name="attr_dados_d10_7" value="1" aria-label="Séptimo d10"><input type="checkbox" name="attr_dados_d10_8" value="1" aria-label="Octavo d10">
-        </div>
-      </div>
-
-      <div class="sheet-dice-pool-row">
-        <div class="sheet-dice-poly sheet-dice-d12"><span>d12</span></div>
-        <strong>d12</strong>
-        <div class="sheet-dice-boxes">
-          <input type="checkbox" name="attr_dados_d12_1" value="1" aria-label="Primer d12"><input type="checkbox" name="attr_dados_d12_2" value="1" aria-label="Segundo d12"><input type="checkbox" name="attr_dados_d12_3" value="1" aria-label="Tercer d12"><input type="checkbox" name="attr_dados_d12_4" value="1" aria-label="Cuarto d12"><input type="checkbox" name="attr_dados_d12_5" value="1" aria-label="Quinto d12"><input type="checkbox" name="attr_dados_d12_6" value="1" aria-label="Sexto d12"><input type="checkbox" name="attr_dados_d12_7" value="1" aria-label="Séptimo d12"><input type="checkbox" name="attr_dados_d12_8" value="1" aria-label="Octavo d12">
-        </div>
-      </div>
-    </section>
-
-    <aside class="sheet-dice-options">
-      <h2>AJUSTES</h2>
-      <div class="sheet-dice-field">
-        <span>¿Repetir los 1?</span>
-        <label><input type="radio" name="attr_dados_repetir_unos" value="0" checked> No</label>
-        <label><input type="radio" name="attr_dados_repetir_unos" value="1"> Sí</label>
-      </div>
-      <label class="sheet-dice-field sheet-dice-risk">
-        <span>Riesgo</span>
-        <input type="number" name="attr_dados_riesgo" value="1" min="0">
-      </label>
-
-      <div class="sheet-dice-assistant">
-        <h3>ASISTENTE DE RESERVA</h3>
-        <div class="sheet-dice-assistant-grid">
-          <label><span>Acción</span><select name="attr_dados_asistente_accion"><option value="armonizar" selected>Armonizar</option><option value="navegar">Navegar</option><option value="combatir">Combatir</option><option value="picardear">Picardear</option><option value="explorar">Explorar</option><option value="resistir">Resistir</option><option value="influir">Influir</option><option value="saber">Saber</option><option value="maniobrar">Maniobrar</option><option value="trastear">Trastear</option></select></label>
-          <div class="sheet-dice-assistant-choice"><span>Seña</span><div class="sheet-dice-named-select"><input id="sheet-dice-menu-sign" class="sheet-dice-menu-toggle" type="checkbox" name="attr_dados_menu_sena" value="1"><label class="sheet-dice-menu-current" for="sheet-dice-menu-sign"><span name="attr_dados_asistente_sena_etiqueta">Dado básico d6</span></label><div class="sheet-dice-menu-options"><label><input type="radio" name="attr_dados_asistente_sena" value="0" checked><span>Sin Seña — dado básico d6</span></label><label><input type="radio" name="attr_dados_asistente_sena" value="1"><span name="attr_sena1_nombre">Seña 1</span></label><label><input type="radio" name="attr_dados_asistente_sena" value="2"><span name="attr_sena2_nombre">Seña 2</span></label><label><input type="radio" name="attr_dados_asistente_sena" value="3"><span name="attr_sena3_nombre">Seña 3</span></label><label><input type="radio" name="attr_dados_asistente_sena" value="4"><span name="attr_sena4_nombre">Seña 4</span></label></div></div></div>
-          <div class="sheet-dice-assistant-choice"><span>Aptitud</span><div class="sheet-dice-named-select"><input id="sheet-dice-menu-aptitude" class="sheet-dice-menu-toggle" type="checkbox" name="attr_dados_menu_aptitud" value="1"><label class="sheet-dice-menu-current" for="sheet-dice-menu-aptitude"><span name="attr_dados_asistente_aptitud_etiqueta">Sin Aptitud</span></label><div class="sheet-dice-menu-options"><label><input type="radio" name="attr_dados_asistente_aptitud" value="0" checked><span>Sin Aptitud</span></label><label><input type="radio" name="attr_dados_asistente_aptitud" value="1"><span name="attr_dados_asistente_aptitud_1_nombre">Aptitud 1</span></label><label><input type="radio" name="attr_dados_asistente_aptitud" value="2"><span name="attr_dados_asistente_aptitud_2_nombre">Aptitud 2</span></label><label><input type="radio" name="attr_dados_asistente_aptitud" value="3"><span name="attr_dados_asistente_aptitud_3_nombre">Aptitud 3</span></label><label><input type="radio" name="attr_dados_asistente_aptitud" value="4"><span name="attr_dados_asistente_aptitud_4_nombre">Aptitud 4</span></label><label><input type="radio" name="attr_dados_asistente_aptitud" value="5"><span name="attr_dados_asistente_aptitud_5_nombre">Aptitud 5</span></label><label><input type="radio" name="attr_dados_asistente_aptitud" value="6"><span name="attr_dados_asistente_aptitud_6_nombre">Aptitud 6</span></label><label><input type="radio" name="attr_dados_asistente_aptitud" value="7"><span name="attr_dados_asistente_aptitud_7_nombre">Aptitud 7</span></label><label><input type="radio" name="attr_dados_asistente_aptitud" value="8"><span name="attr_dados_asistente_aptitud_8_nombre">Aptitud 8</span></label><label><input type="radio" name="attr_dados_asistente_aptitud" value="9"><span name="attr_dados_asistente_aptitud_9_nombre">Aptitud 9</span></label><label><input type="radio" name="attr_dados_asistente_aptitud" value="10"><span name="attr_dados_asistente_aptitud_10_nombre">Aptitud 10</span></label><label><input type="radio" name="attr_dados_asistente_aptitud" value="11"><span name="attr_dados_asistente_aptitud_11_nombre">Aptitud 11</span></label><label><input type="radio" name="attr_dados_asistente_aptitud" value="12"><span name="attr_dados_asistente_aptitud_12_nombre">Aptitud 12</span></label></div></div></div>
-          <div class="sheet-dice-assistant-choice"><span>Pertrecho</span><div class="sheet-dice-named-select"><input id="sheet-dice-menu-gear" class="sheet-dice-menu-toggle" type="checkbox" name="attr_dados_menu_pertrecho" value="1"><label class="sheet-dice-menu-current" for="sheet-dice-menu-gear"><span name="attr_dados_asistente_pertrecho_etiqueta">Sin Pertrecho</span></label><div class="sheet-dice-menu-options"><label><input type="radio" name="attr_dados_asistente_pertrecho" value="0" checked><span>Sin Pertrecho</span></label><label><input type="radio" name="attr_dados_asistente_pertrecho" value="1"><span name="attr_pertrecho1_nombre">Pertrecho 1</span></label><label><input type="radio" name="attr_dados_asistente_pertrecho" value="2"><span name="attr_pertrecho2_nombre">Pertrecho 2</span></label><label><input type="radio" name="attr_dados_asistente_pertrecho" value="3"><span name="attr_pertrecho3_nombre">Pertrecho 3</span></label><label><input type="radio" name="attr_dados_asistente_pertrecho" value="4"><span name="attr_pertrecho4_nombre">Pertrecho 4</span></label><label><input type="radio" name="attr_dados_asistente_pertrecho" value="5"><span name="attr_pertrecho5_nombre">Pertrecho 5</span></label><label><input type="radio" name="attr_dados_asistente_pertrecho" value="6"><span name="attr_pertrecho6_nombre">Pertrecho 6</span></label><label><input type="radio" name="attr_dados_asistente_pertrecho" value="7"><span name="attr_pertrecho7_nombre">Pertrecho 7</span></label><label><input type="radio" name="attr_dados_asistente_pertrecho" value="8"><span name="attr_pertrecho8_nombre">Pertrecho 8</span></label><label><input type="radio" name="attr_dados_asistente_pertrecho" value="9"><span name="attr_pertrecho9_nombre">Pertrecho 9</span></label><label><input type="radio" name="attr_dados_asistente_pertrecho" value="10"><span name="attr_pertrecho10_nombre">Pertrecho 10</span></label><label><input type="radio" name="attr_dados_asistente_pertrecho" value="11"><span name="attr_pertrecho11_nombre">Pertrecho 11</span></label><label><input type="radio" name="attr_dados_asistente_pertrecho" value="12"><span name="attr_pertrecho12_nombre">Pertrecho 12</span></label></div></div></div>
-          <label><span>Ventajas</span><select name="attr_dados_asistente_ventajas"><option value="0" selected>0d6</option><option value="1">1d6</option><option value="2">2d6</option><option value="3">3d6</option><option value="4">4d6</option><option value="5">5d6</option><option value="6">6d6</option><option value="7">7d6</option><option value="8">8d6</option></select></label>
-        </div>
-        <input type="hidden" name="attr_dados_tirada_nombre" value="Reserva manual">
-        <input type="hidden" name="attr_dados_fuentes" value="">
-        <div class="sheet-dice-assistant-buttons">
-          <button type="action" name="act_dados_preparar">PREPARAR CON ASISTENTE</button>
-          <button type="action" name="act_dados_vaciar">VACIAR RESERVA</button>
-        </div>
-      </div>
-    </aside>
-
-    <p class="sheet-dice-footnote">La reserva queda guardada en la ficha para repetirla o ajustarla antes de la siguiente tirada.</p>
   </div>
 </div>
 
@@ -434,6 +351,7 @@
     <div class="sheet-ea-roll-action">Desafío de: {{accion_nombre}}</div>
     <div class="sheet-ea-roll-dice">
       <div class="sheet-ea-roll-dice-title">Dados</div>
+      {{#reserva}}<div class="sheet-ea-roll-die"><b>{{reserva_formula}}</b>{{reserva}}</div>{{/reserva}}
       {{#rollGreater() accion 0}}<div class="sheet-ea-roll-die"><b>{{computed::accion_fuente}}</b>{{accion}}</div>{{/rollGreater() accion 0}}
       {{#rollGreater() sena 0}}<div class="sheet-ea-roll-die"><b>{{computed::sena_fuente}}</b>{{sena}}</div>{{/rollGreater() sena 0}}
       {{#rollGreater() bravata 0}}<div class="sheet-ea-roll-die"><b>{{computed::bravata_fuente}}</b>{{bravata}}</div>{{/rollGreater() bravata 0}}
@@ -442,15 +360,24 @@
       {{#rollGreater() condicion 0}}<div class="sheet-ea-roll-die"><b>{{computed::condicion_fuente}}</b>{{condicion}}</div>{{/rollGreater() condicion 0}}
       {{#rollGreater() apoyo 0}}<div class="sheet-ea-roll-die"><b>{{computed::apoyo_fuente}}</b>{{apoyo}}</div>{{/rollGreater() apoyo 0}}
       {{#rollGreater() ventaja_dj 0}}<div class="sheet-ea-roll-die"><b>{{computed::ventaja_dj_fuente}}</b>{{ventaja_dj}}</div>{{/rollGreater() ventaja_dj 0}}
-      {{#rollGreater() dados_d4 0}}<div class="sheet-ea-roll-die"><b>{{computed::dados_d4_fuente}}</b>{{dados_d4}}</div>{{/rollGreater() dados_d4 0}}
-      {{#rollGreater() dados_d6 0}}<div class="sheet-ea-roll-die"><b>{{computed::dados_d6_fuente}}</b>{{dados_d6}}</div>{{/rollGreater() dados_d6 0}}
-      {{#rollGreater() dados_d8 0}}<div class="sheet-ea-roll-die"><b>{{computed::dados_d8_fuente}}</b>{{dados_d8}}</div>{{/rollGreater() dados_d8 0}}
-      {{#rollGreater() dados_d10 0}}<div class="sheet-ea-roll-die"><b>{{computed::dados_d10_fuente}}</b>{{dados_d10}}</div>{{/rollGreater() dados_d10 0}}
-      {{#rollGreater() dados_d12 0}}<div class="sheet-ea-roll-die"><b>{{computed::dados_d12_fuente}}</b>{{dados_d12}}</div>{{/rollGreater() dados_d12 0}}
     </div>
+    {{#fuentes_reserva}}
+    <div class="sheet-ea-roll-source-note sheet-ea-roll-pool-sources">
+      {{#fuente_accion}}<div><b>Acción:</b> {{fuente_accion}}</div>{{/fuente_accion}}
+      {{#fuente_sena}}<div><b>Seña:</b> {{fuente_sena}}</div>{{/fuente_sena}}
+      {{#fuente_aptitud}}<div><b>Aptitud:</b> {{fuente_aptitud}}</div>{{/fuente_aptitud}}
+      {{#fuente_pertrecho}}<div><b>Pertrecho:</b> {{fuente_pertrecho}}</div>{{/fuente_pertrecho}}
+      {{#fuente_bravata}}<div><b>Bravata:</b> {{fuente_bravata}}</div>{{/fuente_bravata}}
+    </div>
+    {{/fuentes_reserva}}
+    {{#repite_reserva}}
+    <div class="sheet-ea-roll-aptitude-note">Se repiten automáticamente los 1.</div>
+    {{/repite_reserva}}
+    {{^reserva}}
     <div class="sheet-ea-roll-source-note">{{computed::fuentes_aviso}}</div>
     <div class="sheet-ea-roll-aptitude-note">{{computed::aptitud_aviso}}</div>
     <div class="sheet-ea-roll-adjustment-warning">{{computed::ajuste_aviso}}</div>
+    {{/reserva}}
     <div class="sheet-ea-roll-summary">
       <div class="sheet-ea-roll-successes">Éxitos: {{computed::exitos}}</div>
       <div class="sheet-ea-roll-risk">Riesgo: {{computed::riesgo}}</div>
@@ -474,10 +401,9 @@
 
   const EA_DICE_SIDES = [4,6,8,10,12];
   const EA_DICE_BOXES = 8;
-  const EA_DICE_POOL_ATTRS = EA_DICE_SIDES.flatMap(sides =>
-    Array.from({ length: EA_DICE_BOXES }, (_, index) => `dados_d${sides}_${index + 1}`)
+  const EA_PJ_POOL_ATTRS = EA_DICE_SIDES.flatMap(sides =>
+    Array.from({ length: EA_DICE_BOXES }, (_, index) => `pj_dados_d${sides}_${index + 1}`)
   );
-  const EA_PJ_POOL_ATTRS = EA_DICE_POOL_ATTRS.map(name => `pj_${name}`);
   const EA_PJ_SOURCES = ["pj_accion", "pj_sena", "pj_aptitud", "pj_pertrecho", "pj_bravata"];
 
   const eaInt = (value, fallback = 0) => {
@@ -565,24 +491,21 @@
     if (EA_DICE_SIDES.includes(sides)) pool[sides] += amount;
   };
 
-  const eaSetDicePool = (pool, extra = {}) => {
-    const updates = Object.assign({}, extra);
-    EA_DICE_SIDES.forEach(sides => {
-      const amount = Math.max(0, Math.min(EA_DICE_BOXES, eaInt(pool[sides])));
-      for (let index = 1; index <= EA_DICE_BOXES; index += 1) {
-        updates[`dados_d${sides}_${index}`] = index <= amount ? "1" : "0";
-      }
-    });
-    setAttrs(updates);
-  };
-
-  const eaReadDicePool = (values, prefix = "dados") => EA_DICE_SIDES.reduce((pool, sides) => {
+  const eaReadDicePool = values => EA_DICE_SIDES.reduce((pool, sides) => {
     pool[sides] = 0;
     for (let index = 1; index <= EA_DICE_BOXES; index += 1) {
-      if (String(values[`${prefix}_d${sides}_${index}`] || "0") === "1") pool[sides] += 1;
+      if (String(values[`pj_dados_d${sides}_${index}`] || "0") === "1") pool[sides] += 1;
     }
     return pool;
   }, {});
+
+  const eaWritePjDiceRow = (updates, values, sides, amount) => {
+    for (let index = 1; index <= EA_DICE_BOXES; index += 1) {
+      const name = `pj_dados_d${sides}_${index}`;
+      const next = index <= amount ? "1" : "0";
+      if (String(values[name] || "0") !== next) updates[name] = next;
+    }
+  };
 
   const eaOutcomeText = (successes, risk) => {
     if (successes === 0) return "La DJ determina el resultado e impone una consecuencia.";
@@ -590,186 +513,59 @@
     return "Consigues lo que querías sin consecuencias.";
   };
 
-  const eaRefreshDiceAssistantMenus = () => {
-    getSectionIDs("repeating_aptitudes", aptitudeIds => {
-      const aptitudeNameAttrs = aptitudeIds.map(id => `repeating_aptitudes_${id}_aptitud_nombre`);
-      const selectionAttrs = ["dados_asistente_sena", "dados_asistente_aptitud", "dados_asistente_pertrecho"];
-      getAttrs(EA_BASE_ATTRS.concat(aptitudeNameAttrs, selectionAttrs), values => {
-        const signIndex = Math.max(0, Math.min(4, eaInt(values.dados_asistente_sena)));
-        const aptitudeSlot = Math.max(0, Math.min(12, eaInt(values.dados_asistente_aptitud)));
-        const gearIndex = Math.max(0, Math.min(12, eaInt(values.dados_asistente_pertrecho)));
-        const aptitudeId = aptitudeSlot ? aptitudeIds[aptitudeSlot - 1] : "";
-        const updates = {
-          dados_asistente_sena_etiqueta: signIndex
-            ? String(values[`sena${signIndex}_nombre`] || `Seña ${signIndex}`).trim()
-            : "Dado básico d6",
-          dados_asistente_aptitud_etiqueta: aptitudeId
-            ? String(values[`repeating_aptitudes_${aptitudeId}_aptitud_nombre`] || `Aptitud ${aptitudeSlot}`).trim()
-            : "Sin Aptitud",
-          dados_asistente_pertrecho_etiqueta: gearIndex
-            ? String(values[`pertrecho${gearIndex}_nombre`] || `Pertrecho ${gearIndex}`).trim()
-            : "Sin Pertrecho"
-        };
-        for (let slot = 1; slot <= 12; slot += 1) {
-          const id = aptitudeIds[slot - 1];
-          updates[`dados_asistente_aptitud_${slot}_nombre`] = id
-            ? String(values[`repeating_aptitudes_${id}_aptitud_nombre`] || `Aptitud ${slot}`).trim()
-            : "";
-        }
-        setAttrs(updates, { silent: true });
-      });
-    });
-  };
-
-  const eaPrepareDicePool = () => {
-    getSectionIDs("repeating_aptitudes", aptitudeIds => {
-      const aptitudeAttrs = aptitudeIds.flatMap(id => [
-        `repeating_aptitudes_${id}_aptitud_nombre`,
-        `repeating_aptitudes_${id}_aptitud_efecto`
-      ]);
-
-      const assistantAttrs = [
-        "dados_asistente_accion", "dados_asistente_sena", "dados_asistente_aptitud",
-        "dados_asistente_pertrecho", "dados_asistente_ventajas"
-      ];
-
-      getAttrs(EA_BASE_ATTRS.concat(aptitudeAttrs, assistantAttrs), values => {
-        const action = EA_ACTIONS.includes(values.dados_asistente_accion)
-          ? values.dados_asistente_accion
-          : EA_ACTIONS[0];
-        const actionName = action.charAt(0).toUpperCase() + action.slice(1);
-        const actionSides = [6,8,10,12].includes(eaInt(values[action])) ? eaInt(values[action]) : 6;
-
-        const signIndex = Math.max(0, Math.min(4, eaInt(values.dados_asistente_sena)));
-        const signName = signIndex
-          ? String(values[`sena${signIndex}_nombre`] || `Seña ${signIndex}`).trim()
-          : "Dado básico d6";
-        const signSides = signIndex
-          ? ([8,10,12].includes(eaInt(values[`sena${signIndex}_dado`])) ? eaInt(values[`sena${signIndex}_dado`]) : 8)
-          : 6;
-
-        const aptitudeSlot = Math.max(0, Math.min(12, eaInt(values.dados_asistente_aptitud)));
-        const aptitudeId = aptitudeSlot ? aptitudeIds[aptitudeSlot - 1] : "";
-        const aptitudePrefix = aptitudeId ? `repeating_aptitudes_${aptitudeId}` : "";
-        const aptitudeName = aptitudePrefix
-          ? String(values[`${aptitudePrefix}_aptitud_nombre`] || `Aptitud ${aptitudeSlot}`).trim()
-          : "Sin Aptitud";
-        const aptitudeEffect = aptitudePrefix ? values[`${aptitudePrefix}_aptitud_efecto`] : "0";
-        const aptitudeAdvantageDice = aptitudeEffect === "ventaja" ? 1 : 0;
-        const aptitudeActionDice = aptitudeEffect === "accion2" ? 2 : aptitudeEffect === "accion" ? 1 : 0;
-        const rerollsOnes = aptitudeEffect === "repetir1";
-
-        const gearIndex = Math.max(0, Math.min(12, eaInt(values.dados_asistente_pertrecho)));
-        const gearName = gearIndex
-          ? String(values[`pertrecho${gearIndex}_nombre`] || `Pertrecho ${gearIndex}`).trim()
-          : "Sin Pertrecho";
-        const extraAdvantages = Math.max(0, Math.min(EA_DICE_BOXES, eaInt(values.dados_asistente_ventajas)));
-
-        const pool = eaEmptyDicePool();
-        eaAddDice(pool, actionSides, 1 + aptitudeActionDice);
-        eaAddDice(pool, signSides, 1);
-        const fixedAdvantageDice = aptitudeAdvantageDice + (gearIndex ? 1 : 0);
-        const availableAdvantageBoxes = Math.max(0, EA_DICE_BOXES - pool[6] - fixedAdvantageDice);
-        const appliedExtraAdvantages = Math.min(extraAdvantages, availableAdvantageBoxes);
-        eaAddDice(pool, 6, fixedAdvantageDice + appliedExtraAdvantages);
-
-        const sources = [`Acción: ${actionName}`];
-        sources.push(signIndex ? `Seña: ${signName}` : "Dado básico sin Seña");
-        if (aptitudeId) sources.push(`Aptitud: ${aptitudeName}`);
-        if (gearIndex) sources.push(`Pertrecho: ${gearName}`);
-        if (appliedExtraAdvantages) sources.push(`Ventajas adicionales: ${appliedExtraAdvantages}d6`);
-        if (extraAdvantages > appliedExtraAdvantages) {
-          sources.push(`La reserva admite hasta ${EA_DICE_BOXES} dados de cada tipo; ajusta las casillas si necesitas otra combinación`);
-        }
-
-        const aptitudeMenuLabels = {};
-        for (let slot = 1; slot <= 12; slot += 1) {
-          const id = aptitudeIds[slot - 1];
-          aptitudeMenuLabels[`dados_asistente_aptitud_${slot}_nombre`] = id
-            ? String(values[`repeating_aptitudes_${id}_aptitud_nombre`] || `Aptitud ${slot}`).trim()
-            : "";
-        }
-
-        eaSetDicePool(pool, Object.assign(aptitudeMenuLabels, {
-          dados_tirada_nombre: actionName,
-          dados_repetir_unos: rerollsOnes ? "1" : "0",
-          dados_fuentes: sources.join(" · "),
-          dados_asistente_sena_etiqueta: signName,
-          dados_asistente_aptitud_etiqueta: aptitudeName,
-          dados_asistente_pertrecho_etiqueta: gearName,
-          dados_menu_sena: "0",
-          dados_menu_aptitud: "0",
-          dados_menu_pertrecho: "0"
-        }));
-      });
-    });
-  };
-
-  const eaRollDicePool = (playerSheet = false) => {
-    const prefix = playerSheet ? "pj_dados" : "dados";
-    const settings = playerSheet ? "pj" : "dados";
-    const attrs = ["character_name", `${settings}_tirada_nombre`, `${settings}_repetir_unos`, `${settings}_riesgo`, `${settings}_fuentes`]
-      .concat(playerSheet ? EA_PJ_POOL_ATTRS.concat("pj_bravata", "pj_reserva_aviso") : EA_DICE_POOL_ATTRS);
+  const eaRollDicePool = () => {
+    const attrs = ["character_name", "pj_tirada_nombre", "pj_repetir_unos", "pj_riesgo", "pj_bravata",
+      "pj_accion_texto", "pj_sena_texto", "pj_aptitud_texto", "pj_aptitud", "pj_aptitud_aporte",
+      "pj_pertrecho_texto", "pj_pertrecho"]
+      .concat(EA_PJ_POOL_ATTRS);
     getAttrs(attrs, values => {
-      const pool = eaReadDicePool(values, prefix);
+      const pool = eaReadDicePool(values);
       const totalDice = EA_DICE_SIDES.reduce((total, sides) => total + pool[sides], 0);
-      const reroll = String(values[`${settings}_repetir_unos`] || "0") === "1";
+      const reroll = String(values.pj_repetir_unos || "0") === "1";
       const rerollSuffix = reroll ? "r1" : "";
-      const risk = Math.max(0, eaInt(values[`${settings}_riesgo`], 1));
-      const rollName = eaSafe(values[`${settings}_tirada_nombre`], "Reserva manual");
+      const risk = Math.max(0, eaInt(values.pj_riesgo, 1));
+      const rollName = eaSafe(values.pj_tirada_nombre, "Reserva manual");
 
-      if (playerSheet && !totalDice) {
+      if (!totalDice) {
         setAttrs({ pj_reserva_aviso: "Marca al menos una casilla antes de tirar." }, { silent: true });
         return;
       }
 
+      const expression = EA_DICE_SIDES.filter(sides => pool[sides])
+        .map(sides => `${pool[sides]}d${sides}${rerollSuffix}`).join(" + ");
+      const sources = {
+        accion: values.pj_accion_texto !== "—" ? values.pj_accion_texto : "",
+        sena: values.pj_sena_texto !== "—" ? values.pj_sena_texto : "",
+        aptitud: values.pj_aptitud ? [values.pj_aptitud_texto, values.pj_aptitud_aporte].filter(Boolean).join(" · ") : "",
+        pertrecho: eaInt(values.pj_pertrecho) > 0 ? `${values.pj_pertrecho_texto} · +1d6` : "",
+        bravata: values.pj_bravata === "1" ? "+1d6" : ""
+      };
       let roll = `&{template:eternoazul}`
         + ` {{personaje=${eaSafe(values.character_name, "Buscador")}}}`
         + ` {{accion_nombre=${rollName}}}`
-        + ` {{control=[[0]]}}`
+        + ` {{reserva_formula=${eaPjPoolLabel(pool)}}}`
+        + ` {{reserva=[[${expression}]]}}`
         + ` {{riesgo=[[${risk}]]}}`
         + ` {{exitos=[[0]]}}`
-        + ` {{resultado=[[0]]}}`
-        + ` {{fuentes_aviso=[[0]]}}`
-        + ` {{ajuste_aviso=[[0]]}}`
-        + ` {{aptitud_aviso=[[0]]}}`;
-
-      EA_DICE_SIDES.forEach(sides => {
-        if (!pool[sides]) return;
-        roll += ` {{dados_d${sides}=[[${pool[sides]}d${sides}${rerollSuffix}[Reserva manual: d${sides}]]]}}`;
-        roll += ` {{dados_d${sides}_fuente=[[0]]}}`;
+        + ` {{resultado=[[0]]}}`;
+      const activeSources = Object.entries(sources).filter(([, label]) => label);
+      if (activeSources.length) roll += " {{fuentes_reserva=1}}";
+      if (reroll) roll += " {{repite_reserva=1}}";
+      activeSources.forEach(([key, label]) => {
+        roll += ` {{fuente_${key}=${eaRollLabel(label, "").replace(/\{/g, " ")}}}`;
       });
 
       startRoll(roll, results => {
         const rolled = results.results || {};
-        const successes = EA_DICE_SIDES.reduce((total, sides) =>
-          total + eaSuccesses(rolled[`dados_d${sides}`]), 0);
-        let outcome = totalDice ? eaOutcomeText(successes, risk) : "No hay dados seleccionados en la reserva.";
-        if (playerSheet && values.pj_bravata === "1" && successes <= risk) {
+        const successes = eaSuccesses(rolled.reserva);
+        let outcome = eaOutcomeText(successes, risk);
+        if (values.pj_bravata === "1" && successes <= risk) {
           outcome += " La Bravata añade además la consecuencia especial aceptada.";
         }
-        const updates = {
-          exitos: successes,
-          riesgo: risk,
-          resultado: outcome,
-          fuentes_aviso: eaSafe(values[`${settings}_fuentes`], ""),
-          ajuste_aviso: totalDice ? "" : "Marca al menos una casilla antes de tirar.",
-          aptitud_aviso: reroll ? "Se repiten automáticamente todos los resultados de 1." : ""
-        };
-        EA_DICE_SIDES.forEach(sides => {
-          if (pool[sides]) updates[`dados_d${sides}_fuente`] = `Reserva manual (${pool[sides]}d${sides})`;
-        });
-        finishRoll(results.rollId, updates);
+        finishRoll(results.rollId, { exitos: successes, riesgo: risk, resultado: outcome });
       });
     });
   };
-
-  const eaClearDicePool = () => eaSetDicePool(eaEmptyDicePool(), {
-    dados_tirada_nombre: "Reserva manual",
-    dados_repetir_unos: "0",
-    dados_riesgo: "1",
-    dados_fuentes: ""
-  });
 
   const eaPjPoolLabel = pool => EA_DICE_SIDES.filter(sides => pool[sides])
     .map(sides => `${pool[sides]}d${sides}`).join(" + ") || "Reserva vacía";
@@ -815,16 +611,11 @@
           pj_sena_texto: signName ? `${signName} · d${signDie}` : action ? "Sin seña · d6" : "—",
           pj_aptitud: aptitudeId,
           pj_aptitud_texto: aptitudeName || "Sin aptitud",
+          pj_aptitud_aporte: action && actionCopies ? `+${actionCopies}d${actionDie}`
+            : effect === "ventaja" ? "+1d6" : aptitudeReroll === "1" ? "Repite los 1" : "",
           pj_pertrecho: gearName ? String(gear) : "0",
           pj_pertrecho_texto: gearName || "Sin pertrecho",
-          pj_tirada_nombre: actionName || "Reserva manual",
-          pj_fuentes: [
-            actionName && `Acción: ${actionName}`,
-            signName ? `Seña: ${signName}` : action && "Dado básico sin Seña",
-            aptitudeName && `Aptitud: ${aptitudeName}`,
-            gearName && `Pertrecho: ${gearName}`,
-            values.pj_bravata === "1" && "Bravata"
-          ].filter(Boolean).join(" · ")
+          pj_tirada_nombre: actionName || "Reserva manual"
         });
         for (let slot = 1; slot <= 12; slot += 1) {
           const id = ids[slot - 1];
@@ -834,7 +625,7 @@
           updates[`pj_pertrecho_opcion_${slot}`] = String(values[`pertrecho${slot}_nombre`] || "").trim();
         }
 
-        const pool = eaReadDicePool(previous, "pj_dados");
+        const pool = eaReadDicePool(previous);
         if (!refreshOnly) {
           const oldAuto = String(previous.pj_auto_dados || "").split(",");
           const appliedAuto = [];
@@ -846,23 +637,17 @@
             const applied = amount - pool[sides];
             full = full || applied < change;
             appliedAuto.push(change > applied ? before + applied : auto[sides]);
-            if (change) {
-              const indexes = Array.from({ length: EA_DICE_BOXES }, (_, n) => n + 1);
-              if (applied < 0) indexes.reverse();
-              indexes.map(n => `pj_dados_d${sides}_${n}`)
-                .filter(name => (previous[name] === "1") === (applied < 0))
-                .slice(0, Math.abs(applied))
-                .forEach(name => { updates[name] = applied > 0 ? "1" : "0"; });
-            }
             pool[sides] = amount;
           });
           updates.pj_auto_dados = appliedAuto.join(",");
           updates.pj_reserva_aviso = full ? "Se han llenado las ocho casillas de algún dado. Revisa la reserva." : "";
           updates.pj_aptitud_repite = aptitudeReroll;
-          if (aptitudeReroll !== String(previous.pj_aptitud_repite || "0")) {
+          if (aptitudeReroll !== String(previous.pj_aptitud_repite || "0")
+              || (aptitudeReroll === "1" && selection.pj_aptitud)) {
             updates.pj_repetir_unos = aptitudeReroll;
           }
         }
+        EA_DICE_SIDES.forEach(sides => eaWritePjDiceRow(updates, previous, sides, pool[sides]));
         updates.pj_reserva_texto = eaPjPoolLabel(pool);
         setAttrs(updates, { silent: true });
       });
@@ -876,7 +661,7 @@
       pj_menu_aptitud: "0", pj_menu_pertrecho: "0", pj_auto_dados: "",
       pj_accion_texto: "—", pj_sena_texto: "—", pj_aptitud_texto: "Sin aptitud",
       pj_pertrecho_texto: "Sin pertrecho", pj_reserva_texto: "Reserva vacía",
-      pj_reserva_aviso: "", pj_tirada_nombre: "Reserva manual", pj_fuentes: ""
+      pj_reserva_aviso: "", pj_tirada_nombre: "Reserva manual", pj_aptitud_aporte: ""
     };
     EA_PJ_POOL_ATTRS.forEach(name => { updates[name] = "0"; });
     setAttrs(updates, { silent: true });
@@ -896,25 +681,36 @@
       eaPjUpdatePool({ pj_pertrecho: String(slot), pj_menu_pertrecho: "0" });
     });
   }
-  on("clicked:repeating_aptitudes:pj_aptitud", event => {
-    const match = String(event.sourceAttribute || "").match(/^repeating_aptitudes_([^_]+)_(?:act_)?pj_aptitud$/i);
-    if (!match) return;
+  on("change:repeating_aptitudes:aptitud_seleccionar", event => {
+    const match = String(event.sourceAttribute || "").match(/^repeating_aptitudes_(.+)_aptitud_seleccionar$/i);
+    if (!match || String(event.newValue) !== "1") return;
     getSectionIDs("repeating_aptitudes", ids => {
       const id = ids.find(candidate => candidate.toLowerCase() === match[1].toLowerCase());
-      if (id) eaPjUpdatePool({ pj_aptitud: id, pj_menu_aptitud: "0" });
+      if (id) eaPjUpdatePool({
+        pj_aptitud: id,
+        pj_menu_aptitud: "0",
+        [`repeating_aptitudes_${id}_aptitud_seleccionar`]: "0"
+      });
     });
   });
   on("change:pj_bravata", () => eaPjUpdatePool());
   on(EA_BASE_ATTRS.slice(1).map(name => `change:${name}`).join(" ")
     + " change:repeating_aptitudes:aptitud_nombre change:repeating_aptitudes:aptitud_efecto remove:repeating_aptitudes",
   () => eaPjUpdatePool());
-  on(EA_PJ_POOL_ATTRS.map(name => `change:${name}`).join(" "), () => {
+  on(EA_PJ_POOL_ATTRS.map(name => `change:${name}`).join(" "), event => {
+    const match = String(event.sourceAttribute || "").match(/^pj_dados_d(4|6|8|10|12)_([1-8])$/);
+    if (!match) return;
+    const [, sides, index] = match;
     getAttrs(EA_PJ_POOL_ATTRS, values => {
-      setAttrs({ pj_reserva_texto: eaPjPoolLabel(eaReadDicePool(values, "pj_dados")), pj_reserva_aviso: "" }, { silent: true });
+      const pool = eaReadDicePool(values);
+      pool[sides] = eaInt(index) - (String(values[match[0]]) === "1" ? 0 : 1);
+      const updates = { pj_reserva_texto: eaPjPoolLabel(pool), pj_reserva_aviso: "" };
+      eaWritePjDiceRow(updates, values, sides, pool[sides]);
+      setAttrs(updates, { silent: true });
     });
   });
   on("clicked:pj_vaciar", eaPjClearPool);
-  on("clicked:pj_tirar", () => eaRollDicePool(true));
+  on("clicked:pj_tirar", eaRollDicePool);
 
   const eaRollChallenge = (action) => {
     getSectionIDs("repeating_aptitudes", aptitudeIds => {
@@ -1101,11 +897,6 @@
   };
 
   EA_ACTIONS.forEach(action => on(`clicked:desafio_${action}`, () => eaRollChallenge(action)));
-  on("clicked:dados_preparar", eaPrepareDicePool);
-  on("change:dados_asistente_accion change:dados_asistente_sena change:dados_asistente_aptitud change:dados_asistente_pertrecho change:dados_asistente_ventajas", eaPrepareDicePool);
-  on("clicked:dados_lanzar", () => eaRollDicePool());
-  on("clicked:dados_vaciar", eaClearDicePool);
-  on("change:sena1_nombre change:sena2_nombre change:sena3_nombre change:sena4_nombre change:pertrecho1_nombre change:pertrecho2_nombre change:pertrecho3_nombre change:pertrecho4_nombre change:pertrecho5_nombre change:pertrecho6_nombre change:pertrecho7_nombre change:pertrecho8_nombre change:pertrecho9_nombre change:pertrecho10_nombre change:pertrecho11_nombre change:pertrecho12_nombre change:repeating_aptitudes:aptitud_nombre remove:repeating_aptitudes", eaRefreshDiceAssistantMenus);
 
   const eaMigrateLegacyAptitudes = () => {
     const legacyAttrs = ["aptitudes_repeating_migrated"]
@@ -1152,22 +943,14 @@
   on("sheet:opened", () => {
     eaMigrateLegacyAptitudes();
     eaMigrateLegacyNpcName();
-    eaRefreshDiceAssistantMenus();
     eaPjUpdatePool({}, true);
-    getAttrs(EA_ACTIONS.concat(["aguante", "dano_acumulado", "sheet_version", "dados_riesgo", "dados_repetir_unos", "dados_tirada_nombre", "dados_asistente_accion", "dados_asistente_sena", "dados_asistente_aptitud", "dados_asistente_pertrecho", "dados_asistente_ventajas"]), values => {
+    getAttrs(EA_ACTIONS.concat(["aguante", "dano_acumulado", "sheet_version", "sheet_tab"]), values => {
       const defaults = {};
       EA_ACTIONS.forEach(action => { if (!values[action]) defaults[action] = 6; });
       if (!values.aguante) defaults.aguante = 10;
       if (!values.dano_acumulado) defaults.dano_acumulado = 0;
       if (!values.sheet_version) defaults.sheet_version = "1.0.0";
-      if (!values.dados_riesgo) defaults.dados_riesgo = 1;
-      if (!values.dados_repetir_unos) defaults.dados_repetir_unos = "0";
-      if (!values.dados_tirada_nombre) defaults.dados_tirada_nombre = "Reserva manual";
-      if (!values.dados_asistente_accion) defaults.dados_asistente_accion = "armonizar";
-      if (!values.dados_asistente_sena) defaults.dados_asistente_sena = "0";
-      if (!values.dados_asistente_aptitud) defaults.dados_asistente_aptitud = "0";
-      if (!values.dados_asistente_pertrecho) defaults.dados_asistente_pertrecho = "0";
-      if (!values.dados_asistente_ventajas) defaults.dados_asistente_ventajas = "0";
+      if (values.sheet_tab === "dice") defaults.sheet_tab = "pj";
       if (Object.keys(defaults).length) setAttrs(defaults);
     });
   });
