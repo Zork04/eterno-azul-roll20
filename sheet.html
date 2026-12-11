@@ -349,6 +349,7 @@
   <div class="sheet-ea-roll">
     <div class="sheet-ea-roll-title">{{personaje}}</div>
     <div class="sheet-ea-roll-action">Desafío de: {{accion_nombre}}</div>
+    {{#rollGreater() bravata_control 0}}<div class="sheet-ea-roll-bravata">¡BRAVATA!</div>{{/rollGreater() bravata_control 0}}
     <div class="sheet-ea-roll-dice">
       <div class="sheet-ea-roll-dice-title">Dados</div>
       {{#reserva}}<div class="sheet-ea-roll-die"><b>{{reserva_formula}}</b>{{reserva}}</div>{{/reserva}}
@@ -360,6 +361,9 @@
       {{#rollGreater() condicion 0}}<div class="sheet-ea-roll-die"><b>{{computed::condicion_fuente}}</b>{{condicion}}</div>{{/rollGreater() condicion 0}}
       {{#rollGreater() apoyo 0}}<div class="sheet-ea-roll-die"><b>{{computed::apoyo_fuente}}</b>{{apoyo}}</div>{{/rollGreater() apoyo 0}}
       {{#rollGreater() ventaja_dj 0}}<div class="sheet-ea-roll-die"><b>{{computed::ventaja_dj_fuente}}</b>{{ventaja_dj}}</div>{{/rollGreater() ventaja_dj 0}}
+      {{#rollGreater() computed::detalle_visible 0}}
+      <div class="sheet-ea-roll-dice-detail" aria-label="Resultados individuales">{{computed::detalle_dados}}</div>
+      {{/rollGreater() computed::detalle_visible 0}}
     </div>
     {{#fuentes_reserva}}
     <div class="sheet-ea-roll-source-note sheet-ea-roll-pool-sources">
@@ -435,6 +439,43 @@
   };
 
   const eaSuccesses = (roll) => eaDice(roll).reduce((total, die) => total + (die >= 8 ? 2 : die >= 4 ? 1 : 0), 0);
+
+  const EA_DICE_DETAIL_FIELDS = " {{detalle_visible=[[0]]}} {{detalle_dados=[[0]]}}";
+
+  const eaDiceDetail = (roll, expectedGroups) => {
+    if (!roll) return [];
+    const subrolls = Array.isArray(roll.rolls) ? roll.rolls : [];
+    const groups = subrolls.filter(part => part && EA_DICE_SIDES.includes(eaInt(part.sides)) && eaInt(part.dice) > 0);
+    const values = eaDice(roll);
+    const subrollValues = groups.map(group => Array.isArray(group.results)
+      ? group.results.filter(result => !(result && result.d))
+        .map(result => eaInt(typeof result === "object" && result ? result.v : result))
+      : []);
+    const countsMatch = !expectedGroups || groups.reduce((sum, group) => sum + eaInt(group.dice), 0)
+      === expectedGroups.reduce((sum, group) => sum + group.dice, 0);
+    if (groups.length && countsMatch && groups.every((group, i) => subrollValues[i].length === eaInt(group.dice)
+        && subrollValues[i].every(value => value >= 1 && value <= eaInt(group.sides)))) {
+      return groups.flatMap((group, i) => subrollValues[i].map(value => `d${group.sides}=${value}`));
+    }
+
+    // Roll20 también devuelve los resultados en orden, pero sin agruparlos. Si se sabe cuántos dados de cada tipo se lanzaron, usar esas cantidades y etiquetar los resultados solo si el número de dados coincide.
+    const fallbackGroups = expectedGroups || (groups.length ? groups
+      : [...String(roll.expression || "").replace(/\[[^\]]*\]/g, "").matchAll(/(\d+)d(4|6|8|10|12)\b/gi)]
+        .map(([, dice, sides]) => ({ dice, sides })));
+    let offset = 0;
+    const labeled = fallbackGroups.flatMap(({ sides, dice }) => {
+      const count = eaInt(dice);
+      const results = values.slice(offset, offset + count);
+      offset += count;
+      return results.map(value => `d${sides}=${value}`);
+    });
+    return offset === values.length && labeled.length === values.length ? labeled : values.map(String);
+  };
+
+  const eaComputedDiceDetail = dice => ({
+    detalle_visible: dice.length ? 1 : 0,
+    detalle_dados: dice.join(", ")
+  });
 
   const eaRollSource = (roll, fallback, preferredPrefixes = []) => {
     const expression = String((roll && roll.expression) || "");
@@ -531,14 +572,15 @@
         return;
       }
 
-      const expression = EA_DICE_SIDES.filter(sides => pool[sides])
-        .map(sides => `${pool[sides]}d${sides}${rerollSuffix}`).join(" + ");
+      const diceGroups = EA_DICE_SIDES.filter(sides => pool[sides]).map(sides => ({ sides, dice: pool[sides] }));
+      const expression = diceGroups.map(({ sides, dice }) => `${dice}d${sides}${rerollSuffix}`).join(" + ");
+      const isBravata = values.pj_bravata === "1";
       const sources = {
         accion: values.pj_accion_texto !== "—" ? values.pj_accion_texto : "",
         sena: values.pj_sena_texto !== "—" ? values.pj_sena_texto : "",
         aptitud: values.pj_aptitud ? [values.pj_aptitud_texto, values.pj_aptitud_aporte].filter(Boolean).join(" · ") : "",
         pertrecho: eaInt(values.pj_pertrecho) > 0 ? `${values.pj_pertrecho_texto} · +1d6` : "",
-        bravata: values.pj_bravata === "1" ? "+1d6" : ""
+        bravata: isBravata ? "+1d6" : ""
       };
       let roll = `&{template:eternoazul}`
         + ` {{personaje=${eaSafe(values.character_name, "Buscador")}}}`
@@ -547,7 +589,9 @@
         + ` {{reserva=[[${expression}]]}}`
         + ` {{riesgo=[[${risk}]]}}`
         + ` {{exitos=[[0]]}}`
-        + ` {{resultado=[[0]]}}`;
+        + ` {{resultado=[[0]]}}`
+        + EA_DICE_DETAIL_FIELDS;
+      if (isBravata) roll += " {{bravata_control=[[1]]}}";
       const activeSources = Object.entries(sources).filter(([, label]) => label);
       if (activeSources.length) roll += " {{fuentes_reserva=1}}";
       if (reroll) roll += " {{repite_reserva=1}}";
@@ -559,10 +603,15 @@
         const rolled = results.results || {};
         const successes = eaSuccesses(rolled.reserva);
         let outcome = eaOutcomeText(successes, risk);
-        if (values.pj_bravata === "1" && successes <= risk) {
+        if (isBravata && successes <= risk) {
           outcome += " La Bravata añade además la consecuencia especial aceptada.";
         }
-        finishRoll(results.rollId, { exitos: successes, riesgo: risk, resultado: outcome });
+        finishRoll(results.rollId, {
+          ...eaComputedDiceDetail(eaDiceDetail(rolled.reserva, diceGroups)),
+          exitos: successes,
+          riesgo: risk,
+          resultado: outcome
+        });
       });
     });
   };
@@ -570,8 +619,7 @@
   const eaPjPoolLabel = pool => EA_DICE_SIDES.filter(sides => pool[sides])
     .map(sides => `${pool[sides]}d${sides}`).join(" + ") || "Reserva vacía";
 
-  // Aplica solo la diferencia de dados automáticos. Los ajustes manuales
-  // permanecen en la reserva al cambiar la acción, seña, aptitud o bravata.
+  // Aplica solo la diferencia de dados automáticos. Los ajustes manuales permanecen en la reserva al cambiar la acción, seña, aptitud o bravata.
   const eaPjUpdatePool = (selection = {}, refreshOnly = false) => {
     getSectionIDs("repeating_aptitudes", ids => {
       const aptitudeAttrs = ids.flatMap(id => [
@@ -842,7 +890,8 @@
         + ` {{pertrecho_fuente=[[0]]}}`
         + ` {{condicion_fuente=[[0]]}}`
         + ` {{apoyo_fuente=[[0]]}}`
-        + ` {{ventaja_dj_fuente=[[0]]}}`;
+        + ` {{ventaja_dj_fuente=[[0]]}}`
+        + EA_DICE_DETAIL_FIELDS;
 
       startRoll(roll, results => {
         const rolled = results.results || {};
@@ -877,6 +926,7 @@
         }
 
         finishRoll(results.rollId, {
+          ...eaComputedDiceDetail(sources.flatMap(source => eaDiceDetail(rolled[source]))),
           exitos: successes,
           riesgo: risk,
           resultado: resultText,

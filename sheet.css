@@ -153,7 +153,7 @@
 }
 
 
-/* PERSONAJE JUGADOR --------------------------------------------------- */
+/* PERSONAJE JUGADOR */
 
 .sheet-pj {
   --pj-ink: #14354a;
@@ -555,7 +555,7 @@
 }
 
 
-/* PLANTILLA DE TIRADAS ------------------------------------------------ */
+/* PLANTILLA DE TIRADAS */
 
 .sheet-rolltemplate-eternoazul {
   margin-left: -8px;
@@ -600,6 +600,13 @@
   font-weight: 400;
 }
 
+.sheet-rolltemplate-eternoazul .sheet-ea-roll-bravata {
+  margin: -4px 0 7px;
+  color: #76363f;
+  text-align: center;
+  font-weight: 700;
+}
+
 .sheet-rolltemplate-eternoazul .sheet-ea-roll-dice {
   margin: 4px 0 10px;
   padding: 7px 9px 8px;
@@ -629,6 +636,28 @@
   padding-right: 6px;
   color: #07598e;
   font-weight: 400;
+}
+
+.sheet-rolltemplate-eternoazul .sheet-ea-roll-dice-detail {
+  margin-top: 5px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(23,107,157,.25);
+  color: #174e70;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.sheet-rolltemplate-eternoazul .sheet-ea-roll-dice-detail .inlinerollresult {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  background: transparent !important;
+  color: inherit;
+  font: inherit;
+  white-space: normal;
 }
 
 .sheet-rolltemplate-eternoazul .sheet-ea-roll-source-note,
@@ -738,7 +767,7 @@
 }
 
 
-/* NAVIO --------------------------------------------------------------- */
+/* NAVIO */
 
 .sheet-ea-ship {
   position: relative;
@@ -779,7 +808,7 @@
 }
 
 
-/* VALORES DEL NAVIO --------------------------------------------------- */
+/* VALORES DEL NAVIO */
 
 .sheet-ship-values {
   position: absolute;
@@ -857,14 +886,14 @@
 }
 
 
-/* PANELES DEL NAVIO --------------------------------------------------- */
+/* PANELES DEL NAVIO */
 
 .sheet-ship-panel {
   position: absolute;
 }
 
 
-/* CLASE DE NAVIO ------------------------------------------------------ */
+/* CLASE DE NAVIO */
 
 .sheet-ship-class {
   left: 35px;
@@ -890,7 +919,7 @@
 }
 
 
-/* BUSCADORES ---------------------------------------------------------- */
+/* BUSCADORES */
 
 .sheet-ship-seekers {
   left: 438px;
@@ -919,7 +948,7 @@
 }
 
 
-/* MEJORAS ------------------------------------------------------------- */
+/* MEJORAS */
 
 .sheet-ship-upgrades {
   left: 35px;
@@ -937,7 +966,7 @@
 }
 
 
-/* TRIPULACION --------------------------------------------------------- */
+/* TRIPULACION */
 
 .sheet-ship-crew {
   left: 431px;
@@ -954,7 +983,7 @@
 }
 
 
-/* DESPERFECTOS -------------------------------------------------------- */
+/* DESPERFECTOS */
 
 .sheet-ship-faults {
   left: 35px;
@@ -989,7 +1018,7 @@
 }
 
 
-/* CARGA --------------------------------------------------------------- */
+/* CARGA */
 
 .sheet-ship-cargo {
   left: 431px;
@@ -1045,7 +1074,7 @@
 }
 
 
-/* ARMAMENTO ----------------------------------------------------------- */
+/* ARMAMENTO */
 
 .sheet-ship-armament {
   left: 35px;
@@ -1157,7 +1186,7 @@
 }
 
 
-/* PNJ ----------------------------------------------------------------- */
+/* PNJ */
 
 .sheet-ea-npc {
   position: relative;
@@ -1306,10 +1335,8 @@
 }
 
 
-/* MODO DE AJUSTE -------------------------------------------------------
-   Estas reglas solamente se aplican cuando se activa
-   "Mostrar marcos de ajuste".
------------------------------------------------------------------------- */
+/* MODO DE AJUSTE */
+/* Estas reglas solamente se aplican cuando se activa "Mostrar marcos de ajuste" para ver donde cae cada campo y moverlo. */
 
 .sheet-ea-shell.sheet-adjust-tools-on .sheet-adjust-toggle:checked ~ .sheet-page .sheet-pj-panel,
 .sheet-ea-shell.sheet-adjust-tools-on .sheet-adjust-toggle:checked ~ .sheet-page .sheet-ship-panel,
